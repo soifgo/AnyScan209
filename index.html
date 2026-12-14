@@ -1478,11 +1478,18 @@ Loop
         })();
     </script>
 
-    <script src="https://cdn.staticfile.net/translate.js/3.18.66/translate.js"></script>
-
     <script>
-    (function() {
+    (function () {
         'use strict';
+
+        /*
+         * AnyScan209 language switcher
+         * - English is explicitly set as the source language before execute().
+         * - The translation library is loaded from a primary CDN with an official fallback.
+         * - Dynamic DOM changes are watched before the initial execute() call.
+         * - Language changes use translate.changeLanguage() once per attempt.
+         * - A failed channel is given time to respond before the next channel is tried.
+         */
 
         var LANGUAGES = {
             'english':              { label: 'English',              dir: 'ltr' },
@@ -1528,245 +1535,362 @@ Loop
             'tamil':                { label: 'தமிழ்',                dir: 'ltr' }
         };
 
-        var DEFAULT_LANG = 'english';
-        var FALLBACK_CHANNELS = ['giteeAI', 'client.edge', 'siliconflow'];
-
-        // ✅✅✅ جدید: نگاشت کدهای کوتاه به کدهای داخلی ✅✅✅
         var LANG_MAP = {
-            'en': 'english',
-            'fa': 'persian',
-            'ar': 'arabic',
-            'es': 'spanish',
-            'fr': 'french',
-            'de': 'deutsch',
-            'ru': 'russian',
-            'zh': 'chinese_simplified',
-            'ja': 'japanese',
-            'ko': 'korean',
-            'tr': 'turkish',
-            'pt': 'portuguese',
-            'it': 'italian',
-            'hi': 'hindi',
-            'bn': 'bengali',
-            'ur': 'urdu',
-            'he': 'hebrew',
-            'el': 'greek',
-            'pl': 'polish',
-            'nl': 'dutch',
-            'sv': 'swedish',
-            'no': 'norwegian',
-            'da': 'danish',
-            'ro': 'romanian',
-            'cs': 'czech',
-            'sk': 'slovak',
-            'hu': 'hungarian',
-            'bg': 'bulgarian',
-            'uk': 'ukrainian',
-            'sr': 'serbian',
-            'ku': 'kurdish_sorani',
-            'az': 'azerbaijani',
-            'hy': 'armenian',
-            'ka': 'georgian',
-            'id': 'indonesian',
-            'ms': 'malay',
-            'fil': 'filipino',
-            'th': 'thai',
-            'af': 'afrikaans',
-            'vi': 'vietnamese',
-            'ta': 'tamil'
+            'en': 'english', 'fa': 'persian', 'ar': 'arabic', 'es': 'spanish',
+            'fr': 'french', 'de': 'deutsch', 'ru': 'russian', 'zh': 'chinese_simplified',
+            'ja': 'japanese', 'ko': 'korean', 'tr': 'turkish', 'pt': 'portuguese',
+            'it': 'italian', 'hi': 'hindi', 'bn': 'bengali', 'ur': 'urdu',
+            'he': 'hebrew', 'el': 'greek', 'pl': 'polish', 'nl': 'dutch',
+            'sv': 'swedish', 'no': 'norwegian', 'da': 'danish', 'ro': 'romanian',
+            'cs': 'czech', 'sk': 'slovak', 'hu': 'hungarian', 'bg': 'bulgarian',
+            'uk': 'ukrainian', 'sr': 'serbian', 'ku': 'kurdish_sorani',
+            'az': 'azerbaijani', 'hy': 'armenian', 'ka': 'georgian',
+            'id': 'indonesian', 'ms': 'malay', 'fil': 'filipino', 'th': 'thai',
+            'af': 'afrikaans', 'vi': 'vietnamese', 'ta': 'tamil'
         };
+
+        /* GiteeAI is the preferred channel; the others are fallbacks. */
+        var FALLBACK_CHANNELS = ['giteeAI', 'client.edge', 'siliconflow', 'translate.service'];
+        var TRANSLATE_SOURCES = [
+            'https://cdn.staticfile.net/translate.js/3.18.66/translate.js',
+            'https://res.wang.market/translate/translate.js'
+        ];
 
         var langBtn = document.getElementById('langBtn');
         var langDropdown = document.getElementById('langDropdown');
         var currentLangLabel = document.getElementById('currentLangLabel');
 
-        function buildLanguageList() {
-            var html = '';
-            for (var code in LANGUAGES) {
-                if (LANGUAGES.hasOwnProperty(code)) {
-                    var lang = LANGUAGES[code];
-                    html += '<a href="javascript:void(0)" class="lang-item ignore" data-lang="' + code + '" data-dir="' + lang.dir + '">' + lang.label + '</a>';
+        var translatorReady = false;
+        var translatorLoadFailed = false;
+        var pendingLanguage = null;
+        var activeLanguage = 'english';
+        var activeChannel = FALLBACK_CHANNELS[0];
+        var switchToken = 0;
+
+        function safeStorageGet(key) {
+            try { return localStorage.getItem(key); }
+            catch (e) { return null; }
+        }
+
+        function safeStorageSet(key, value) {
+            try { localStorage.setItem(key, value); }
+            catch (e) { /* Storage may be disabled; translation still works. */ }
+        }
+
+        function safeStorageRemove(key) {
+            try { localStorage.removeItem(key); }
+            catch (e) { /* Ignore private-mode storage errors. */ }
+        }
+
+        function getSavedLang() {
+            var saved = safeStorageGet('anyscan209-lang');
+            return saved && LANGUAGES[saved] ? saved : null;
+        }
+
+        function getLangFromURL() {
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var value = params.get('lang');
+                if (!value) return null;
+                if (LANG_MAP[value]) return LANG_MAP[value];
+                if (LANGUAGES[value]) return value;
+            } catch (e) {
+                console.warn('Could not read the language URL parameter:', e);
+            }
+            return null;
+        }
+
+        function getHtmlLanguageCode(languageName) {
+            for (var code in LANG_MAP) {
+                if (Object.prototype.hasOwnProperty.call(LANG_MAP, code) && LANG_MAP[code] === languageName) {
+                    return code;
                 }
             }
-            langDropdown.innerHTML = html;
-            var items = langDropdown.querySelectorAll('.lang-item');
-            for (var i = 0; i < items.length; i++) {
-                items[i].addEventListener('click', function(e) {
-                    e.preventDefault();
-                    changeLanguage(this.getAttribute('data-lang'), this.getAttribute('data-dir'));
-                });
+            return 'en';
+        }
+
+        function removeLanguageParameterFromURL() {
+            try {
+                var url = new URL(window.location.href);
+                url.searchParams.delete('lang');
+                window.history.replaceState({}, document.title, url.toString());
+            } catch (e) {
+                console.warn('Could not remove the lang URL parameter:', e);
             }
         }
 
-        function waitForTranslation(element, originalText, timeoutMs) {
-            return new Promise(function(resolve) {
-                var start = Date.now();
-                var timer = setInterval(function() {
-                    if (element.textContent !== originalText) {
-                        clearInterval(timer);
-                        resolve(true);
-                    } else if (Date.now() - start > timeoutMs) {
-                        clearInterval(timer);
-                        resolve(false);
-                    }
-                }, 200);
+        function setLanguageUI(languageName) {
+            var language = LANGUAGES[languageName] || LANGUAGES.english;
+            currentLangLabel.textContent = language.label;
+            document.documentElement.setAttribute('dir', language.dir);
+            document.documentElement.setAttribute('lang', getHtmlLanguageCode(languageName));
+            langBtn.setAttribute('aria-busy', 'false');
+            langBtn.title = 'Change language';
+            langBtn.setAttribute('aria-label', 'Change language');
+        }
+
+        function closeLanguageDropdown() {
+            langDropdown.classList.remove('show');
+        }
+
+        function buildLanguageList() {
+            langDropdown.textContent = '';
+
+            Object.keys(LANGUAGES).forEach(function (code) {
+                var language = LANGUAGES[code];
+                var item = document.createElement('a');
+                item.href = '#';
+                item.className = 'lang-item ignore';
+                item.setAttribute('data-lang', code);
+                item.setAttribute('data-dir', language.dir);
+                item.textContent = language.label;
+
+                item.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    changeLanguage(code, { manual: true });
+                });
+
+                langDropdown.appendChild(item);
             });
         }
 
-        function applyChannel(channel) {
+        /* Several visible text probes prevent a single heading from being the only test. */
+        function getTranslationProbe() {
+            var selectors = [
+                '.container header h1',
+                '.container header > p',
+                '.container .universal-banner > p',
+                '.container .toc h2',
+                '.container h2'
+            ];
+            var values = [];
+
+            for (var i = 0; i < selectors.length; i++) {
+                var element = document.querySelector(selectors[i]);
+                if (element) {
+                    var value = (element.textContent || '').replace(/\s+/g, ' ').trim();
+                    if (value) values.push(value);
+                }
+            }
+            return values.join(' || ');
+        }
+
+        function waitForTranslation(beforeText, timeoutMs, token) {
+            return new Promise(function (resolve) {
+                var startedAt = Date.now();
+                var timer = window.setInterval(function () {
+                    if (token !== switchToken) {
+                        window.clearInterval(timer);
+                        resolve(null);
+                        return;
+                    }
+
+                    var nowText = getTranslationProbe();
+                    if (nowText && nowText !== beforeText) {
+                        window.clearInterval(timer);
+                        resolve(true);
+                        return;
+                    }
+
+                    if (Date.now() - startedAt >= timeoutMs) {
+                        window.clearInterval(timer);
+                        resolve(false);
+                    }
+                }, 250);
+            });
+        }
+
+        function restorePreviousLanguage(previousLanguage, previousChannel) {
             try {
-                translate.service.use(channel);
-                return true;
+                if (typeof window.translate.reset === 'function') {
+                    window.translate.reset();
+                }
+                if (previousLanguage !== 'english') {
+                    window.translate.service.use(previousChannel || FALLBACK_CHANNELS[0]);
+                    window.translate.changeLanguage(previousLanguage);
+                }
             } catch (e) {
-                return false;
+                console.warn('Could not restore the previous page language:', e);
             }
         }
 
         function resetToEnglish() {
-            try { localStorage.removeItem('anyscan209-lang'); } catch (e) {}
-            document.documentElement.setAttribute('dir', 'ltr');
-            document.documentElement.setAttribute('lang', 'en');
-            currentLangLabel.textContent = LANGUAGES.english.label;
-            langDropdown.classList.remove('show');
-            setTimeout(function() {
-                location.reload();
-            }, 100);
+            switchToken++;
+            pendingLanguage = null;
+            safeStorageRemove('anyscan209-lang');
+            removeLanguageParameterFromURL();
+            window.location.reload();
         }
 
-        function changeLanguage(langCode, langDir) {
-            if (langCode === 'english') {
+        function changeLanguage(languageName, options) {
+            options = options || { manual: true };
+
+            if (!LANGUAGES[languageName]) return;
+
+            if (languageName === 'english') {
                 resetToEnglish();
                 return;
             }
 
-            var testElement = document.querySelector('h1');
-            var originalText = testElement ? testElement.textContent : '';
+            if (translatorLoadFailed) {
+                langBtn.title = 'Translation library could not be loaded. Check your connection and reload the page.';
+                window.alert('The translation service could not be loaded. Please check your internet connection and reload the page.');
+                return;
+            }
+
+            if (!translatorReady || !window.translate) {
+                pendingLanguage = languageName;
+                currentLangLabel.textContent = LANGUAGES[languageName].label + '…';
+                langBtn.title = 'Loading translation service…';
+                closeLanguageDropdown();
+                return;
+            }
+
+            if (languageName === activeLanguage) {
+                setLanguageUI(activeLanguage);
+                closeLanguageDropdown();
+                if (options.manual) safeStorageSet('anyscan209-lang', activeLanguage);
+                return;
+            }
+
+            var token = ++switchToken;
+            var previousLanguage = activeLanguage;
+            var previousChannel = activeChannel;
+            var targetLabel = LANGUAGES[languageName].label;
+
+            currentLangLabel.textContent = targetLabel + '…';
+            langBtn.setAttribute('aria-busy', 'true');
+            langBtn.title = 'Translating…';
+            closeLanguageDropdown();
 
             function tryChannel(index) {
+                if (token !== switchToken) return;
+
                 if (index >= FALLBACK_CHANNELS.length) {
-                    console.warn('All fallback channels failed.');
+                    console.error('All translation channels failed for:', languageName);
+                    currentLangLabel.textContent = LANGUAGES[activeLanguage].label;
+                    langBtn.setAttribute('aria-busy', 'false');
+                    langBtn.title = 'Translation failed. Check your connection and try again.';
+                    restorePreviousLanguage(previousLanguage, previousChannel);
                     return;
                 }
 
                 var channel = FALLBACK_CHANNELS[index];
-                applyChannel(channel);
+                var beforeText = getTranslationProbe();
 
-                translate.changeLanguage(langCode);
-                if (typeof translate.execute === 'function') {
-                    translate.execute();
+                try {
+                    /* The selected service must be set before the translation request. */
+                    window.translate.service.use(channel);
+                    window.translate.changeLanguage(languageName);
+                } catch (error) {
+                    console.warn('Translation channel failed to start:', channel, error);
+                    tryChannel(index + 1);
+                    return;
                 }
 
-                waitForTranslation(testElement, originalText, 3000).then(function(success) {
-                    if (!success) {
-                        console.warn('Channel ' + channel + ' failed, trying next...');
-                        tryChannel(index + 1);
-                    } else {
-                        try { localStorage.setItem('anyscan209-lang', langCode); } catch (e) {}
-                        document.documentElement.setAttribute('dir', langDir);
-                        document.documentElement.setAttribute('lang', langCode === 'persian' ? 'fa' : langCode);
-                        currentLangLabel.textContent = LANGUAGES[langCode].label;
-                        langDropdown.classList.remove('show');
+                waitForTranslation(beforeText, 15000, token).then(function (translated) {
+                    if (token !== switchToken) return;
+
+                    if (translated) {
+                        activeLanguage = languageName;
+                        activeChannel = channel;
+                        safeStorageSet('anyscan209-lang', languageName);
+                        if (options.manual) removeLanguageParameterFromURL();
+                        setLanguageUI(languageName);
+                        return;
                     }
+
+                    console.warn('No visible translation detected from channel:', channel);
+                    tryChannel(index + 1);
                 });
             }
 
             tryChannel(0);
         }
 
-        langBtn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            langDropdown.classList.toggle('show');
-        });
+        function initializeTranslate() {
+            if (!window.translate || !window.translate.language || !window.translate.service) {
+                return false;
+            }
 
-        document.addEventListener('click', function() {
-            langDropdown.classList.remove('show');
-        });
-
-        function getSavedLang() {
             try {
-                var saved = localStorage.getItem('anyscan209-lang');
-                if (saved && LANGUAGES[saved] && saved !== 'english') {
-                    return saved;
-                }
-            } catch (e) {}
-            return null;
-        }
+                /* Critical: define the source language before the first execute(). */
+                window.translate.language.setLocal('english');
+                window.translate.selectLanguageTag.show = false;
+                window.translate.service.use(FALLBACK_CHANNELS[0]);
 
-        
-        function getLangFromURL() {
-            try {
-                var params = new URLSearchParams(window.location.search);
-                var lang = params.get('lang');
-                if (lang && LANG_MAP[lang]) {
-                    return LANG_MAP[lang];
+                /* Start observing dynamic DOM updates before the initial translation pass. */
+                if (window.translate.listener && typeof window.translate.listener.start === 'function') {
+                    window.translate.listener.start();
                 }
-                if (lang && LANGUAGES[lang]) {
-                    return lang;
+
+                window.translate.execute();
+                translatorReady = true;
+                activeLanguage = 'english';
+                activeChannel = FALLBACK_CHANNELS[0];
+                setLanguageUI('english');
+
+                var targetLanguage = getLangFromURL() || getSavedLang();
+                if (pendingLanguage) {
+                    var queued = pendingLanguage;
+                    pendingLanguage = null;
+                    window.setTimeout(function () {
+                        changeLanguage(queued, { manual: true });
+                    }, 500);
+                } else if (targetLanguage && targetLanguage !== 'english') {
+                    window.setTimeout(function () {
+                        changeLanguage(targetLanguage, { manual: false });
+                    }, 700);
                 }
-                return null;
-            } catch (e) {
-                return null;
+
+                return true;
+            } catch (error) {
+                console.error('Could not initialize translate.js:', error);
+                return false;
             }
         }
 
-        function initTranslate() {
-            var urlLang = getLangFromURL();   
-            var savedLang = getSavedLang();  
+        function loadTranslateScript(index) {
+            if (window.translate && initializeTranslate()) return;
 
-            var targetLang = urlLang || savedLang;
-
-            if (!targetLang) {
-                document.documentElement.setAttribute('dir', 'ltr');
-                document.documentElement.setAttribute('lang', 'en');
-                currentLangLabel.textContent = LANGUAGES.english.label;
+            if (index >= TRANSLATE_SOURCES.length) {
+                translatorLoadFailed = true;
+                pendingLanguage = null;
+                currentLangLabel.textContent = 'English';
+                langBtn.setAttribute('aria-busy', 'false');
+                langBtn.title = 'Translation library could not be loaded. Check your connection.';
+                console.error('Unable to load translate.js from the available sources.');
                 return;
             }
 
-            
-            translate.language.setLocal('english');
-            translate.service.use(FALLBACK_CHANNELS[0]);
-            translate.selectLanguageTag.show = false;
-            translate.execute();
-            if (translate.listener && translate.listener.start) {
-                translate.listener.start();
-            }
-
-             
-            if (targetLang !== 'english') {
-                setTimeout(function() {
-                    changeLanguage(targetLang, LANGUAGES[targetLang].dir);
-                }, 800);
-            }
+            var script = document.createElement('script');
+            script.src = TRANSLATE_SOURCES[index];
+            script.async = true;
+            script.onload = function () {
+                if (!initializeTranslate()) {
+                    loadTranslateScript(index + 1);
+                }
+            };
+            script.onerror = function () {
+                console.warn('Could not load translation library:', TRANSLATE_SOURCES[index]);
+                loadTranslateScript(index + 1);
+            };
+            document.head.appendChild(script);
         }
 
-        function restoreLanguageUI() {
-            var urlLang = getLangFromURL();
-            var savedLang = getSavedLang();
-            var targetLang = urlLang || savedLang;
+        langBtn.addEventListener('click', function (event) {
+            event.stopPropagation();
+            langDropdown.classList.toggle('show');
+        });
 
-            if (targetLang) {
-                var lang = LANGUAGES[targetLang];
-                document.documentElement.setAttribute('dir', lang.dir);
-                document.documentElement.setAttribute('lang', targetLang === 'persian' ? 'fa' : targetLang);
-                currentLangLabel.textContent = lang.label;
-                return targetLang;
-            }
-            currentLangLabel.textContent = LANGUAGES[DEFAULT_LANG].label;
-            return null;
-        }
+        document.addEventListener('click', function () {
+            closeLanguageDropdown();
+        });
 
         buildLanguageList();
-        var restored = restoreLanguageUI();
-
-        function bootTranslate() {
-            initTranslate();
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', bootTranslate);
-        } else {
-            bootTranslate();
-        }
+        setLanguageUI('english');
+        loadTranslateScript(0);
     })();
     </script>
 
