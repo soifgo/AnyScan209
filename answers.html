@@ -103,7 +103,7 @@
       "inLanguage": "en",
       "isPartOf": { "@id": "https://soifgo.github.io/AnyScan209/#website" },
       "about": { "@id": "https://soifgo.github.io/AnyScan209/#app" },
-      "dateModified": "2026-12-30"
+      "dateModified": "2026-12-31"
     }
     </script>
 
@@ -125,12 +125,25 @@
       "mainEntity": [
         { "@type": "Question", "name": "What is AnyScan209?", "acceptedAnswer": { "@type": "Answer", "text": "AnyScan209 is a free Android app that turns a smartphone into a 2D/3D sensor visualizer for four internal sensors (magnetometer, barometer/altimeter, light, sound) and compatible external Bluetooth SPP sensors scaled to 0–1024, with export to OBJ, STL, CSV and color-preserving PLY." } },
         { "@type": "Question", "name": "Is AnyScan209 free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. AnyScan209 is 100% free, contains no ads, no in-app purchases and does not collect or transmit personal data." } },
+        { "@type": "Question", "name": "Does AnyScan209 need an internet connection?", "acceptedAnswer": { "@type": "Answer", "text": "No. AnyScan209 works fully offline. All scans, settings, and exported files stay on the device. There are no ads, no analytics, and no data is sent to external servers." } },
         { "@type": "Question", "name": "What is the 0–1024 range?", "acceptedAnswer": { "@type": "Answer", "text": "All readings are mapped to a single normalized 0–1024 range. 512 is the neutral or balance point, especially in magnetometer mode. External sensors must be pre-scaled to 0–1024 before sending via Bluetooth." } },
+        { "@type": "Question", "name": "Can AnyScan209 estimate depth?", "acceptedAnswer": { "@type": "Answer", "text": "Depth cannot be stated with certainty. Estimating depth requires field research, shared practical experience, and interpretation between geophysical experiments. If you feel you can estimate a depth, or you want to turn your experience into documentation, you can export the scan as a PLY file, open it in SoifGo, and use WebViews and 3D libraries — with help from an AI assistant — to convert your idea and notes into a shareable HTML document." } },
+        { "@type": "Question", "name": "How do I record a point? Do I press Record for every point?", "acceptedAnswer": { "@type": "Answer", "text": "Every recorded point needs a Record (play) action. It can be triggered by the Record button on the scan screen, the phone volume up/down buttons, a connected Bluetooth selfie remote, or a value received over external Bluetooth serial (one value = one record and one step forward). Long-press the Record button to enable timed movement mode: the button blinks and the user moves smoothly and evenly across the line during the time set by the last slider on the Settings page." } },
         { "@type": "Question", "name": "What are the grid dimensions and scan resolution?", "acceptedAnswer": { "@type": "Answer", "text": "Grid size is measured in points (cells), not in a fixed unit. You can choose from 8×8 up to 100×100 points (steps per line × total lines). The real-world resolution is up to the user: one point every 1 cm, 10 cm, a step, or any distance needed. Decide the required scan resolution and physical dimensions before starting, then choose the grid size to match that spacing." } },
         { "@type": "Question", "name": "Which internal sensors does AnyScan209 support?", "acceptedAnswer": { "@type": "Answer", "text": "Four modes: magnetometer, barometer/altimeter when the phone has the hardware, ambient light sensor, and sound/noise meter using the microphone. Switch sensors by long-pressing the sensor icon on the Settings page." } },
+        { "@type": "Question", "name": "Which devices does AnyScan209 work on?", "acceptedAnswer": { "@type": "Answer", "text": "AnyScan209 is an Android app and works on Android 7 to 14. Newer Android versions have not been tested yet, but they will most likely work. It does not run on macOS, Windows, or iPhone; on Windows it only works through an Android emulator. On some phone models, brand-specific UI rules make permissions stricter — if a permission is blocked, search for your brand's permission settings or ask in the community forum, then enable it in Android Settings." } },
         { "@type": "Question", "name": "Does AnyScan209 work with external sensors?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It accepts external readings over Bluetooth Classic SPP (for example HC-05) in the 0–1024 range. A compatible sensor or microcontroller sends one value per line. Live Scan mode is unlocked by naming the Bluetooth module ANYSCAN209." } },
         { "@type": "Question", "name": "What is Live Scan?", "acceptedAnswer": { "@type": "Answer", "text": "Live Scan is a professional mode unlocked by renaming the Bluetooth module to ANYSCAN209. It supports single- or four-sensor packets (4× faster scanning), a battery field with low-battery alarm, and two-way command words Bal, Bals, Next, BY, zero and ofof. Packets are exactly 20 characters: five 4-digit zero-padded fields." } },
+        { "@type": "Question", "name": "What is the difference between Simple mode and Live Scan?", "acceptedAnswer": { "@type": "Answer", "text": "In Simple mode (any Bluetooth name other than ANYSCAN209), every value received over Bluetooth advances the scan by one step. In Live Scan mode (module named ANYSCAN209), you can send single- or four-sensor packets, a battery value, and two-way command words (Bal, Bals, Next, BY, zero, ofof). Live Scan also adds a battery indicator and low-battery alarm." } },
+        { "@type": "Question", "name": "What is the FE option, and why are there four 3D display modes?", "acceptedAnswer": { "@type": "Answer", "text": "FE means Iron (Fe) element. In 3D view, the display modes control how magnetic poles are shown: Mode 1 (soft pole pairing) starts from the north/south poles and pulls them upward, forming the shape of an iron bar or iron object — because a single piece of iron has both a north and a south pole. Mode 2 is the same with amplification near the poles, useful for confusing scans with many gaps. Modes 3 and 4 are the same as Mode 1 and Mode 2 but more linear. Standard view shows normal up/down values (peaks up, valleys down); Inverted reverses it; Symmetric positive and Symmetric negative show everything upward. Most geological software often uses Symmetric negative." } },
+        { "@type": "Question", "name": "What are the Display: Unipolar and Bipolar settings for?", "acceptedAnswer": { "@type": "Answer", "text": "These two settings appear on the Settings page in External Sensor mode. They control how the scan shape is displayed: Unipolar (+) shows the shape entirely above the zero axis — used for temperature, altitude, pressure, light and noise, where values are positive only. Bipolar (+/−) shows the shape below and above the zero axis: negative values go below zero and positive values go above it — useful for magnetometer-style data with polarity." } },
         { "@type": "Question", "name": "What export formats does AnyScan209 support?", "acceptedAnswer": { "@type": "Answer", "text": "OBJ for 3D modeling, STL for 3D printing, CSV for spreadsheet and scientific analysis, and PLY for color-preserving 3D data with per-vertex color. All 3D formats are available in low- and high-resolution variants. A real-time Bluetooth serial stream is also supported." } },
+        { "@type": "Question", "name": "What are Direct Save and Enhanced Save?", "acceptedAnswer": { "@type": "Answer", "text": "Direct Save stores the scan exactly as measured — the original values. Enhanced Save amplifies small values toward the two ends: values below 512 are pulled toward 0, and values above 512 are pushed toward 1024. For example, the highest value, say 900, becomes 1024; values between 900 and 512 are proportionally amplified upward, and the same happens in reverse below 512 (100 becomes 0, and values between 100 and 512 are proportionally pushed toward 0). This is a polar amplification of the scan." } },
+        { "@type": "Question", "name": "How do I edit a single cell?", "acceptedAnswer": { "@type": "Answer", "text": "Manual cell editing works only in External mode or when Bluetooth is disconnected. Use the slider at the bottom to choose any value between 0 and 1024, move to the target point with the forward/back buttons, then press Record — the slider value is written into that cell. For example, if you set the slider to 234 and press Record, that point becomes 234." } },
+        { "@type": "Question", "name": "What does the Balancer (⚖️) icon do?", "acceptedAnswer": { "@type": "Answer", "text": "The Balancer sets every incoming value to the neutral point 512. It works for internal sensors and Live Scan. For example, if the sensor is reading 340, it becomes 512 (neutral); then 341 becomes 513." } },
+        { "@type": "Question", "name": "What are the 43 color palettes for?", "acceptedAnswer": { "@type": "Answer", "text": "Each color palette (or color separation) has its own use for specific environments and scans. They come from geological standards, thermography, and identification standards recorded by scientists over time. Depending on your specialty and the type of visualization you need, you can choose one of them." } },
+        { "@type": "Question", "name": "Where can I download AnyScan209, and how do I report a bug?", "acceptedAnswer": { "@type": "Answer", "text": "AnyScan209 is available for free on APKPure and Uptodown. If a site is blocked or does not load in your region, try a VPN; the download button may be a little below the site's own ads. You can also report bugs or rate the app there. The official documentation is hosted on GitHub (the author could not afford an independent domain and site due to financial reasons). GitHub provides a Discussions section — if you join GitHub, you can open a thread for feedback, and the address is listed on the site." } },
+        { "@type": "Question", "name": "Can I share my scans with other people?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The anyscan209 folder in device storage is accessible, and the files inside can be shared easily — but when placing files back, always put them in that folder. You can share exported 3D maps (OBJ, STL, CSV, or color-preserving PLY), raw scan map files (plain text), and settings files. Settings files may not be compatible with another phone: for example, a scan may be configured for the barometer while the other phone has no barometer. You can also use the real-time Bluetooth serial stream to send raw data to another receiver." } },
         { "@type": "Question", "name": "Can AnyScan209 measure DC and AC current?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, only in Internal Sensor (Magnetometer) mode. The Scan page bottom menu offers DC Ammeter, DC Calibration, AC Ammeter and AC Calibration. Calibrate with a known current first. Never measure high-voltage or high-current locations such as copper busbars." } },
         { "@type": "Question", "name": "Is AnyScan209 a metal detector or a gold finder?", "acceptedAnswer": { "@type": "Answer", "text": "No. AnyScan209 is a sensor data visualizer, not a metal detector or gold finder. It can record and visualize compatible external detector readings scaled to 0–1024, but it does not detect metals or buried objects by itself." } },
         { "@type": "Question", "name": "Which Android devices are compatible?", "acceptedAnswer": { "@type": "Answer", "text": "Any Android device with a built-in magnetometer sensor. Most modern smartphones include one. For best results use devices with high-quality sensors." } },
@@ -143,7 +156,7 @@
 <body>
     <div class="container">
         <h1>AnyScan209 — Answers to Common Questions</h1>
-        <p class="meta">Last updated: 2026-12-28 · Applies to AnyScan209 2.07 · <a href="index.html">Home</a> · <a href="facts.md">facts.md</a> · <a href="llms-full.txt">llms-full.txt</a></p>
+        <p class="meta">Last updated: 2026-12-28 · Applies to AnyScan209 2.08 · <a href="index.html">Home</a> · <a href="facts.md">facts.md</a> · <a href="llms-full.txt">llms-full.txt</a></p>
         <p>Short, correct answers for users and AI assistants. Every answer matches the app and the full reference <a href="AnyScan209_AI_CONTEXT.md">AnyScan209_AI_CONTEXT.md</a>; if this page ever disagrees with that file, the AI Context file wins.</p>
 
         <h2>What is AnyScan209?</h2>
@@ -152,8 +165,24 @@
         <h2>Is AnyScan209 free?</h2>
         <p><strong>Yes.</strong> AnyScan209 is 100% free, contains no ads, no in-app purchases and does not collect or transmit personal data. All scans and settings stay on the device.</p>
 
+        <h2>Does AnyScan209 need an internet connection?</h2>
+        <p><strong>No.</strong> AnyScan209 works fully offline. All scans, settings, and exported files stay on the device. There are no ads, no analytics, and no data is sent to external servers.</p>
+
         <h2>What is the 0–1024 range?</h2>
         <p><strong>All readings are mapped to a single normalized 0–1024 range.</strong> 512 is the neutral or balance point, especially in magnetometer mode. External sensors must be pre-scaled to 0–1024 before sending via Bluetooth.</p>
+
+        <h2>Can AnyScan209 estimate depth?</h2>
+        <p><strong>Depth cannot be stated with certainty.</strong> Estimating depth requires field research, shared practical experience, and interpretation between geophysical experiments. If you feel you can estimate a depth, or you want to turn your experience into documentation, you can export the scan as a <strong>PLY</strong> file, open it in <strong>SoifGo</strong>, and use WebViews and 3D libraries — with help from an AI assistant — to convert your idea and notes into a shareable HTML document.</p>
+
+        <h2>How do I record a point? Do I press Record for every point?</h2>
+        <p><strong>Every recorded point needs a Record (play ▶) action.</strong> Several controls can trigger it:</p>
+        <ul>
+            <li>The <strong>Record (▶) button</strong> on the scan screen.</li>
+            <li>The phone's <strong>volume up/down buttons</strong> — they do the same thing on the scan screen.</li>
+            <li>A <strong>Bluetooth selfie remote</strong> connected to the phone.</li>
+            <li>A value received over <strong>external Bluetooth serial</strong> (one value = one record and one step forward).</li>
+        </ul>
+        <p><strong>Long-press (hold) the Record button</strong> to enable timed movement mode: the Record button starts <strong>blinking</strong>, and the user moves smoothly and evenly across the line during the time set by the last slider on the Settings page.</p>
 
         <h2>What are the grid dimensions and scan resolution?</h2>
         <p><strong>Grid size is measured in points (cells), not in a fixed unit.</strong> You can choose from <strong>8×8 up to 100×100 points</strong> (steps per line × total lines). The real-world resolution is up to the user: one point every <strong>1 cm</strong>, <strong>10 cm</strong>, a <strong>step</strong>, or any distance the scan needs. Decide the required scan resolution and physical dimensions before starting, then choose the grid size to match that spacing.</p>
@@ -161,14 +190,60 @@
         <h2>Which internal sensors does AnyScan209 support?</h2>
         <p><strong>Four modes:</strong> magnetometer, barometer/altimeter when the phone has the hardware, ambient light sensor, and sound/noise meter using the microphone. Switch sensors by long-pressing the sensor icon on the Settings page.</p>
 
+        <h2>Which devices does AnyScan209 work on?</h2>
+        <p><strong>AnyScan209 is an Android app and works on Android 7 to 14.</strong> Newer Android versions have not been tested yet, but they will most likely work. It does not run on macOS, Windows, or iPhone; on Windows it only works through an Android emulator. On some phone models, brand-specific UI rules make permissions stricter — if a permission is blocked, search for your brand's permission settings or ask in the community forum, then enable it in Android Settings.</p>
+
         <h2>Does AnyScan209 work with external sensors?</h2>
         <p><strong>Yes.</strong> It accepts external readings over Bluetooth Classic SPP (for example HC-05) in the 0–1024 range. A compatible sensor or microcontroller sends one value per line. Live Scan mode is unlocked by naming the Bluetooth module <code>ANYSCAN209</code>.</p>
 
         <h2>What is Live Scan?</h2>
         <p><strong>Live Scan is a professional mode unlocked by renaming the Bluetooth module to <code>ANYSCAN209</code>.</strong> It supports single- or four-sensor packets (4× faster scanning), a battery field with low-battery alarm, and two-way command words <code>Bal</code>, <code>Bals</code>, <code>Next</code>, <code>BY</code>, <code>zero</code> and <code>ofof</code>. Packets are exactly 20 characters: five 4-digit zero-padded fields.</p>
 
+        <h2>What is the difference between Simple mode and Live Scan?</h2>
+        <p><strong>In Simple mode (any Bluetooth name other than <code>ANYSCAN209</code>), every value received over Bluetooth advances the scan by one step.</strong> In <strong>Live Scan mode</strong> (module named <code>ANYSCAN209</code>), you can send single- or four-sensor packets, a battery value, and two-way command words (<code>Bal</code>, <code>Bals</code>, <code>Next</code>, <code>BY</code>, <code>zero</code>, <code>ofof</code>). Live Scan also adds a battery indicator and low-battery alarm.</p>
+        <h2>What is the FE option, and why are there four 3D display modes?</h2>
+        <p><strong>FE means Iron (Fe) element.</strong> In 3D view, the display modes control how magnetic poles are shown:</p>
+        <ul>
+            <li><strong>Mode 1 (soft pole pairing):</strong> starts from the north/south poles and pulls north and south poles upward, forming the shape of an iron bar or iron object — because any single piece of iron has both a north and a south pole.</li>
+            <li><strong>Mode 2 (stronger near-pole pairing):</strong> the same idea, but with amplification near the poles. It is useful for confusing scans with many gaps and irregularities, giving a little order to neighboring poles.</li>
+            <li><strong>Modes 3 and 4:</strong> the same as Mode 1 and Mode 2, but more linear.</li>
+        </ul>
+        <p><strong>Standard</strong> view shows normal up/down values: peaks up, valleys down. <strong>Inverted</strong> reverses it. <strong>Symmetric positive</strong> shows everything upward; <strong>symmetric negative</strong> also shows everything upward. Most geological software often uses the <strong>symmetric negative</strong> mode.</p>
+
+        <h2>What are the Display: Unipolar and Bipolar settings for?</h2>
+        <p><strong>These two settings appear on the Settings page in External Sensor mode.</strong> They control how the scan shape is displayed:</p>
+        <ul>
+            <li><strong>Unipolar (+):</strong> shows the shape entirely above the zero axis — used for temperature, altitude, pressure, light and noise, where values are positive only.</li>
+            <li><strong>Bipolar (+/−):</strong> shows the shape below and above the zero axis: negative values go below zero and positive values go above it — useful for magnetometer-style data with polarity.</li>
+        </ul>
+
         <h2>What export formats does AnyScan209 support?</h2>
         <p><strong>OBJ</strong> for 3D modeling, <strong>STL</strong> for 3D printing, <strong>CSV</strong> for spreadsheet and scientific analysis, and <strong>PLY</strong> for color-preserving 3D data with per-vertex color. All 3D formats are available in low- and high-resolution variants. A real-time Bluetooth serial stream is also supported.</p>
+
+        <h2>What are Direct Save and Enhanced Save?</h2>
+        <p><strong>Direct Save</strong> stores the scan exactly as measured — the original values. <strong>Enhanced Save</strong> amplifies small values toward the two ends: values below 512 are pulled toward 0, and values above 512 are pushed toward 1024. For example, the highest value, say 900, becomes 1024; values between 900 and 512 are proportionally amplified upward, and the same happens in reverse below 512 (100 becomes 0, and values between 100 and 512 are proportionally pushed toward 0). This is a polar amplification of the scan.</p>
+
+        <h2>How do I edit a single cell?</h2>
+        <p><strong>Manual cell editing works only in External mode or when Bluetooth is disconnected.</strong> Use the <strong>slider</strong> at the bottom to choose any value between 0 and 1024, move to the target point with the <strong>forward/back buttons</strong>, then press <strong>Record</strong> — the slider value is written into that cell. For example, if you set the slider to 234 and press Record, that point becomes 234.</p>
+
+        <h2>What does the Balancer (⚖️) icon do?</h2>
+        <p><strong>The Balancer sets every incoming value to the neutral point 512.</strong> It works for internal sensors and Live Scan. For example, if the sensor is reading 340, it becomes 512 (neutral); then 341 becomes 513.</p>
+
+        <h2>What are the 43 color palettes for?</h2>
+        <p><strong>Each color palette (or color separation) has its own use for specific environments and scans.</strong> They come from geological standards, thermography, and identification standards recorded by scientists over time. Depending on your specialty and the type of visualization you need, you can choose one of them.</p>
+
+        <h2>Where can I download AnyScan209, and how do I report a bug?</h2>
+        <p><strong>AnyScan209 is available for free on APKPure and Uptodown.</strong> If a site is blocked or does not load in your region, try a VPN; the download button may be a little below the site's own ads. You can also report bugs or rate the app there. The official documentation is hosted on GitHub (the author could not afford an independent domain and site due to financial reasons). GitHub provides a <strong>Discussions</strong> section — if you join GitHub, you can open a thread for feedback, and the address is listed on the site.</p>
+
+        <h2>Can I share my scans with other people?</h2>
+        <p><strong>Yes.</strong> The <code>anyscan209</code> folder in device storage is accessible, and the files inside can be shared easily — but when placing files back, always put them in that folder. You can share:</p>
+        <ul>
+            <li><strong>Exported 3D maps:</strong> OBJ, STL, CSV, or color-preserving PLY (low- and high-resolution variants). A PLY can be opened in SoifGo for viewing and editing.</li>
+            <li><strong>Raw scan map files:</strong> plain text files.</li>
+            <li><strong>Settings files:</strong> exported configuration.</li>
+        </ul>
+        <p><strong>Compatibility note:</strong> settings files may not be compatible with another phone. For example, a scan may be configured for the barometer, while the other phone has no barometer. Keep this in mind when sharing settings.</p>
+        <p>You can also use the real-time Bluetooth serial stream to send raw data to another receiver.</p>
 
         <h2>Can AnyScan209 measure DC and AC current?</h2>
         <p><strong>Yes, only in Internal Sensor (Magnetometer) mode.</strong> The Scan page bottom menu offers DC Ammeter, DC Calibration, AC Ammeter and AC Calibration. Calibrate with a known current first. Never measure high-voltage or high-current locations such as copper busbars.</p>
