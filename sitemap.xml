@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://soifgo.github.io/AnyScan209/</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://soifgo.github.io/AnyScan209/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://soifgo.github.io/AnyScan209/"/>
     <xhtml:link rel="alternate" hreflang="af" href="https://soifgo.github.io/AnyScan209/intro/af/"/>
@@ -53,6 +53,26 @@
   <url>
     <loc>https://soifgo.github.io/AnyScan209/live-scan-bluetooth-protocol.html</loc>
     <lastmod>2026-10-31</lastmod>
+  </url>
+  <url>
+    <loc>https://soifgo.github.io/AnyScan209/compare.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://soifgo.github.io/AnyScan209/compare-key-section.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://soifgo.github.io/AnyScan209/facts.md</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://soifgo.github.io/AnyScan209/feed.xml</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://soifgo.github.io/AnyScan209/llms-full.txt</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://soifgo.github.io/AnyScan209/intro/af/</loc>

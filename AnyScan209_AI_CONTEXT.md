@@ -16,14 +16,14 @@
 | **Platform** | Android |
 | **Category** | ScienceApplication / Universal Sensor Data Visualizer |
 | **Author / Publisher** | Saeid Moghadam |
-| **Contact Email** | ssmqqmss@gmail.com |
+| **Contact Email** | ssm20985@gmail.com |
 | **Official Website** | https://soifgo.github.io/AnyScan209/ |
 | **GitHub Repository** | https://github.com/soifgo/AnyScan209 |
 | **Community Forum** | https://github.com/soifgo/AnyScan209/discussions |
 | **License / Price** | 100% Free — No ads, no in-app purchases, no data collection |
 | **Copyright** | ©2025–2026 AnyScan209 — Built by Saeid Moghadam |
 | **Primary Language** | English (Persian also supported natively) |
-| **Supported Languages (UI)** | 42 languages via translate.js (see §9) |
+| **Supported Languages (UI)** | 41 languages via translate.js (see §9) |
 
 ---
 
@@ -236,7 +236,7 @@ The file provided (`!DOCTYPE html.txt` / `index.html`) is the official **landing
 
 ### 9.1 Key Structural Elements
 - **Theme:** Light/Dark toggle (default follows system; persisted in `localStorage` key `anyscan209-theme`)
-- **Language Switcher:** 42 languages, custom dropdown, uses `translate.js` CDN
+- **Language Switcher:** 41 languages, custom dropdown, uses `translate.js` CDN
 - **Download Cards:** Uptodown + APKPure
 - **Community Forum Banner:** GitHub Discussions with how-to-post instructions
 - **Tutorial Video:** 36 min, hosted on Mega.nz and embedded directly in `index.html`
@@ -248,7 +248,7 @@ The file provided (`!DOCTYPE html.txt` / `index.html`) is the official **landing
 - **Footer:** email, privacy policy, GitHub, forum
 
 ### 9.2 SEO / Meta
-- **Title:** "AnyScan209 – Free 4-in-1 Sensor Visualizer: Magnetometer, Altimeter, Light & Sound Mapper for Android"
+- **Title:** "AnyScan209 – Free Android 2D/3D Sensor & Scanner Mapper"
 - **Canonical:** https://soifgo.github.io/AnyScan209/
 - **OG image:** https://soifgo.github.io/AnyScan209/og-banner.jpg (1200×630)
 - **Schema.org:** SoftwareApplication + WebSite + WebPage + VideoObject + BreadcrumbList + FAQPage
@@ -282,7 +282,7 @@ html[data-theme="dark"] {
 ### 9.5 JavaScript Modules in the Page
 1. **Theme initializer** (inline in `<head>`) — reads localStorage before paint to avoid flash
 2. **Theme toggle** — button handler, updates icon ☀️/🌙, persists to localStorage
-3. **Language switcher** — 42 languages, fallback channels, custom dropdown
+3. **Language switcher** — 41 languages, fallback channels, custom dropdown
 4. **translate.js** — loaded from `https://cdn.staticfile.net/translate.js/3.18.66/translate.js`
    (note: CDN may be blocked in some regions; consider self-hosting for production)
 
@@ -295,18 +295,19 @@ html[data-theme="dark"] {
 - **Timeout per channel:** 3000 ms on `index.html` (6000 ms on the Live Scan page)
 
 ### 9.7 Language List (42 entries)
+### 9.7 Language List (41 entries)
 English, Spanish, French, Deutsch, Italian, Dutch, Portuguese, Polish, Swedish, Norwegian, Danish, Romanian, Czech, Slovak, Hungarian, Greek, Bulgarian, Russian, Ukrainian, Serbian, Hebrew, Chinese (Simplified), Japanese, Korean, Hindi, Bengali, Turkish, Arabic, Persian, Urdu, Kurdish Sorani, Azerbaijani, Armenian, Georgian, Indonesian, Malay, Filipino, Thai, Afrikaans, Vietnamese, Tamil.
 
 ### 9.8 Live Scan Protocol Page (`live-scan-bluetooth-protocol.html`)
 
-A separate documentation page (not part of the 42-language `intro/<lang>/` set). Its source text is English; it has the same machine-translation language switcher as the main page (see below).
+A separate documentation page (not part of the 41-language `intro/<lang>/` set). Its source text is English; it has the same machine-translation language switcher as the main page (see below).
 
 - **URL:** https://soifgo.github.io/AnyScan209/live-scan-bluetooth-protocol.html
 - **Title:** "AnyScan209 Live Scan – Bluetooth Protocol for External Scanners (ANYSCAN209)"
 - **Canonical / hreflang:** self-canonical; hreflang `x-default` + `en` only
 - **Schema.org:** TechArticle (`dateModified` 2026-11-14, `license` MIT, `about` → the SoftwareApplication) + BreadcrumbList (AnyScan209 → Live Scan Bluetooth Protocol) + FAQPage (3 questions in JSON-LD; the page shows 5 FAQ items — same kind of mismatch as the main page)
 - **OG / Twitter image:** `og-banner.jpg`
-- **Same theme system** as the main page (light/dark, `localStorage` key `anyscan209-theme`, same CSS variables); **same translate.js language switcher as the main page** (42 languages, same `anyscan209-lang` key, so a language chosen on `index.html` carries over; Persian/Arabic/Hebrew/Urdu/Kurdish switch to RTL). Translation is automatic (machine) — code, command words and packet examples sit in `class="ignore"` elements and stay untranslated. Translate.js is initialised on every load and each channel gets 6000 ms (the main page uses 3000 ms)
+- **Same theme system** as the main page (light/dark, `localStorage` key `anyscan209-theme`, same CSS variables); **same translate.js language switcher as the main page** (41 languages, same `anyscan209-lang` key, so a language chosen on `index.html` carries over; Persian/Arabic/Hebrew/Urdu/Kurdish switch to RTL).Translation is automatic (machine) — code, command words and packet examples sit in `class="ignore"` elements and stay untranslated. Translate.js is initialised on every load and each channel gets 6000 ms (the main page uses 3000 ms)
 - **Brand names** use `<span class="ignore">` like the main page
 - **Contents (10 sections):** 1 What Live Scan mode does · 2 Enable it (Bluetooth name) · 3 Single or four-sensor scan · 4 Data packet format · 5 Command words (Bal, Bals, Next, BY, zero, ofof) and the balance sequence · 6 Battery display and alarm · 7 Voltage divider · 8 Sender code (BASCOM, Arduino, Python) · 9 Let an AI write your sender code · 10 FAQ
 - **Links:** "← Back to the main AnyScan209 guide" → `index.html`; footer has email, privacy policy, GitHub, forum
@@ -415,7 +416,7 @@ When generating content, code, or translations for AnyScan209:
 6. **RTL support** — when editing HTML, respect `dir="rtl"` for Hebrew/Arabic/Persian/Urdu/Kurdish.
 7. **Theme variables** — always use CSS custom properties (`var(--accent-color)` etc.), never hardcode colors.
 8. **Author name** — Saeid Moghadam (not "Saeed" or "Said").
-9. **Email** — ssmqqmss@gmail.com
+9. **Email** — ssm20985@gmail.com
 10. **No ads, no tracking, no telemetry** — this is a core selling point; never contradict it.
 11. **Current measurement is approximate and needs calibration** — never encourage measuring high-voltage/high-current circuits (e.g. copper busbars); always repeat the electric-shock safety warning (§10.1).
 12. **Live Scan name is exact** — the module name must be `ANYSCAN209` (underscores, capital letters, digits); never alter it. Do not translate or reformat the command words (`Bal`, `Bals`, `Next`, `BY`, `zero`, `ofof`) or the packet examples.
@@ -515,7 +516,7 @@ Images / assets referenced in the HTML documentation:
 | `live-scan-bluetooth-protocol.html` | Live Scan Bluetooth protocol documentation page (English source with machine-translation switcher, MIT License) |
 | `Proteuse_file.zip` | Proteus project download |
 | `sitemap.xml` | XML sitemap (3 main URLs — site root, privacy policy, Live Scan page — + 40 `intro/<lang>/` pages = 43 URLs) |
-| `robots.txt` | Robots file (limited on GitHub Pages) |
+| `robots.txt` | Robots file scoped to `/AnyScan209/` (valid for this subdirectory; GitHub Pages does not allow a root-level robots.txt for project sites) |
 
 ---
 

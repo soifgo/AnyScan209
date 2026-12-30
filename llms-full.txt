@@ -1,0 +1,262 @@
+# AnyScan209 — Full LLM Context
+# https://soifgo.github.io/AnyScan209/
+
+> AnyScan209 is a free Android 2D/3D sensor and external scanner mapper.
+> It visualizes readings from four built-in sensors and compatible external
+> Bluetooth SPP devices in a normalized 0–1024 range, with export to OBJ,
+> STL, CSV, and color-preserving PLY.
+
+## Identity
+- Name: AnyScan209
+- Package: any.scan_209
+- Latest version: 2.01
+- Release date: 2026-09-21
+- Platform: Android
+- Category: ScienceApplication / Universal Sensor Data Visualizer
+- Author / Publisher: Saeid Moghadam
+- Contact: ssm20985@gmail.com
+- Website: https://soifgo.github.io/AnyScan209/
+- Repository: https://github.com/soifgo/AnyScan209
+- Forum: https://github.com/soifgo/AnyScan209/discussions
+- License (app): GNU GPL v3.0
+- License (Live Scan protocol docs): MIT
+- Price: 100% free — no ads, no in-app purchases, no data collection
+- Copyright: ©2025–2026 AnyScan209 — Built by Saeid Moghadam
+
+## Core concept — the 0–1024 range
+- Everything in AnyScan209 uses one normalized range: 0 to 1024.
+- 512 = neutral / center / balance point (especially in magnetometer mode).
+- All four internal sensors are mapped into this range.
+- External sensor data must be pre-scaled by the user to 0–1024 before sending via Bluetooth.
+- 2D/3D visualization, color palettes, gain, and export all operate on this range.
+
+## Gain (internal sensors only)
+- Smartphone magnetometers are typically 16-bit (raw range 0–65,535).
+- Gain maps raw → 0–1024.
+- Default Gain = 10 → neutral point 512, max sensitivity (auto-balanced via Balancer ⚖️ icon).
+- Lower Gain (9 → 1) → less sensitivity, wider coverage.
+- At Gain = 1, every 64 raw units = 1 unit in the 0–1024 range.
+- External mode applies no internal gain — user must pre-scale.
+
+## Four internal sensor modes
+Switch sensors: long-press the sensor icon on the Settings page.
+
+1. Magnetometer (default)
+   - Uses: compass/magnetometer sensor
+   - Applications: geophysical surveys, cavity/void detection, geological exploration,
+     magnetic field visualization, metal & wire detection, educational experiments
+   - Users: researchers, geophysicists, treasure hunters, DIY enthusiasts
+   - Note: AC magnetic fields cause bidirectional gauge movement; DC fields cause
+     one-directional deflection
+
+2. Barometer / Altimeter
+   - Uses: barometric pressure sensor
+   - Applications: altitude measurement, surface topography mapping, floor-level
+     surveys, outdoor elevation mapping
+   - Warning: not all phones have a real barometer. The option may appear but return
+     constant/no readings on budget devices.
+
+3. Light Sensor
+   - Uses: ambient light sensor
+   - Applications: light intensity surveying, lighting installation analysis,
+     greenhouse/agricultural mapping, photography/studio lighting, architectural
+     lighting design
+
+4. Sound / Noise Meter
+   - Uses: microphone (SPL meter)
+   - Applications: noise mapping, industrial noise analysis, acoustic environment
+     surveying, soundproofing verification, machine diagnostics, environmental acoustics
+
+## External sensor mode
+- Connection: Serial Bluetooth (HC-05 or any SPP-compatible module)
+- Data format: plain numeric values 0–1024, sent via Serial.println() (one value per line)
+- Baud rate: configurable; long-press the Export icon to open advanced baud configuration
+- Cell editing: manual cell editing (slider + Record button) is only allowed in
+  External mode or when Bluetooth is disconnected
+- User responsibility: pre-scale sensor output to 0–1024 in firmware (Arduino/ESP code)
+- Live Scan (professional scan): naming the module ANYSCAN209 unlocks a richer protocol
+
+## Live Scan (Professional Scan) — open Bluetooth protocol
+Full spec: https://soifgo.github.io/AnyScan209/live-scan-bluetooth-protocol.html
+
+- Activation: rename the Bluetooth module to exactly ANYSCAN209 and re-pair the phone.
+  Then choose single scan or four-sensor scan in the app options (must match what the
+  scanner sends).
+- Module name behavior:
+  - No name / any other name: Simple mode — every incoming input advances the scan one step
+  - ANYSCAN209: Live Scan options unlock — single scan, four scan, battery display,
+    and the two-way command words (Bal, Bals, Next, BY, zero, ofof)
+- Scan types:
+  - Single scan: one sensor; scan moves one row at a time
+  - Four-sensor scan: four sensors sent at once, four rows filled at once → 4× faster
+- Data packet (mandatory format): exactly 20 characters = 5 fields × 4 digits,
+  each 0000–1024, zero-padded, terminated by CR+LF
+  - Field 1 (digits 1–4): Sensor 1
+  - Field 2 (digits 5–8): Sensor 2
+  - Field 3 (digits 9–12): Sensor 3
+  - Field 4 (digits 13–16): Sensor 4
+  - Field 5 (digits 17–20): Battery
+  - Always send all five fields; unused sensor fields are 0000.
+  - A packet whose length is not exactly 20 is rejected (send 0512, never 512).
+  - Single-scan example: 05120000000000000980
+  - Four-sensor example: 05120300070000900980
+  - Keep values inside 0–1024.
+
+- Command words (two-way; each word is sent alone on its own line, typed exactly with
+  the same upper/lower case):
+  - Scanner → phone:
+    - Bal: the scanner is balanced — app treats the device as balanced and starts
+      listening to sensor packets
+    - Bals: balancing is in progress
+    - Next: go to next scan (same as pressing the on-screen scan button)
+    - BY: the scanner is about to power off (goodbye message)
+  - Phone → scanner:
+    - zero: user tapped the balance icon (⚖️) in the app — balance every sensor to 512,
+      sending Bals while balancing and Bal when finished
+    - ofof: power-off request — send BY, then switch itself off (or stop sending data)
+
+- Balance sequence: balancing is done by the scanner, not the app; neutral value for
+  every sensor is 512. Three ways to start it:
+  1. User taps ⚖️ → app sends zero → scanner sends Bals, balances, sends Bal
+  2. Scanner balances itself automatically and sends Bal
+  3. User balances by hand and presses an optional balance button on the scanner,
+     which sends Bal
+
+- Mandatory rule — Bal is always sent. The scanner must send Bal:
+  1. once at startup, after power-on and connection and before any sensor packet
+  2. after every balance, however it was started
+  Sensor packets are only listened to after Bal. A scanner that never sends Bal will
+  not work under the name ANYSCAN209 (old stream-only senders keep working only in
+  Simple mode, i.e. under any other Bluetooth name). The scanner must also answer zero
+  and ofof. Only the hardware buttons for Next and manual balance are optional.
+
+- Battery field (field 5): the app knows nothing about voltages — the scanner maps its
+  real battery voltage to a number; the app converts it to a percentage with a linear
+  formula, averages 50 packets before updating the bar, and colors it dark red → yellow-green.
+  - Magnetometer: empty 600, full 860, app formula (value − 600) / 2.6
+  - Metal detector: empty 820, full 1024, app formula (value − 820) / 2.04
+  - At or below the empty point the bar shows 3%.
+  - Low-battery alarm: raw battery number < 630 → LOW BATTERY message + warning sound
+  - Linear mapping:
+    number = emptyNumber + (voltage − emptyVoltage) × (fullNumber − emptyNumber) / (fullVoltage − emptyVoltage)
+  - Voltage divider is the builder's responsibility.
+  - Sender examples: BASCOM (AVR), Arduino, Python/MicroPython.
+
+## Scan workflow
+- Grid size: 8×8 up to 100×100 points
+- Entry point: bottom-right corner
+- Direction: always starts vertically (bottom → top)
+- Two scan modes:
+  - One-Way (Go/Go): bottom→top, return to bottom, next column
+  - Zigzag (Go/Return): bottom→top, then top→bottom in next column (faster, recommended)
+- Record (▶) = save current measurement to cell
+- Long-press Record = automatic timed recording
+- Navigation buttons (back/forward) allow moving through cells without recording
+- Save anytime; cancel save → rollback to last saved state
+- Save options: Direct Save (raw data) and Enhanced Save (improved visualization)
+
+## Visualization
+2D view: smoothing, 43 color palettes, amplification modes, noise reduction, grid display,
+zoom, RGB channel removal, color shift, crop.
+
+3D view: rotation (long-press for auto-rotation), movement/pan, depth adjustment,
+lighting control, custom textures, 43 color palettes + textures, RGB channel removal,
+amplify height, amplify colors, color shift, crop.
+
+## Export & transmission formats
+- OBJ: 3D modeling / rendering — low + high resolution
+- STL: 3D printing (topographic relief) — low + high resolution
+- CSV: spreadsheet / MATLAB / Voxler — low + high resolution
+- PLY: color-preserving 3D data — low + high resolution, per-vertex color
+- Bluetooth Serial: real-time 1:1 raw stream to custom receivers
+
+Pro tip: long-press the Export icon to configure baud rate for Bluetooth streaming.
+
+## Wire & conduit detection
+Two detection scenarios:
+- PVC / non-metallic: requires current — need high-power load (heater, kettle) to
+  generate an AC field; alternating magnetic field detection
+- Metal (steel/galvanized): no current required — detectable even with no current;
+  ferromagnetic disturbance of ambient field
+- Detection depth: a few centimeters (smartphone magnetometer limit)
+- Setup: Internal Sensor mode → long-press sensor option → enable Graph + Gauge →
+  select Bipolar Gauge
+- Gauge behavior: AC fields → bidirectional movement; DC fields → one-directional deflection
+
+Why flagship phones may perform worse than budget phones:
+1. Wireless charging coils — permanent magnets create constant offset
+2. Metal bodies/frames — ferromagnetic materials distort fields
+3. Sensor placement — budget phones (e.g., Samsung A-series) often have cleaner magnetic environments
+
+## DC & AC current measurement (magnetometer mode only)
+Scan page bottom menu: DC Ammeter, DC Calibration, AC Ammeter, AC Calibration.
+
+- Principle: current is estimated from the magnetic field around the wire (like a
+  current transformer).
+- Position is critical: the wire must stay in a fixed, consistent position relative to
+  the sensor.
+- DC: press the Balancer ⚖️ icon first so the field reads zero. Harder than AC because
+  nearby ferromagnetic metals hurt accuracy.
+- Calibration procedure (DC and AC):
+  1. Place the phone sensor on or in front of the wire.
+  2. Pass a known current (e.g., 1 A).
+  3. Read the number shown next to "now=" (right side of the Calibration section).
+  4. Enter it in the Calibration input and confirm.
+  5. Any known current works: if the reading is 800 at 4 A, the value for 1 A is 200.
+- DC sign: if the wire is reversed and the reading is negative, enter the absolute value.
+- AC: same calibration, but heavily dependent on magnetometer speed/quality.
+- Safety: never measure high-voltage or high-current locations such as copper busbars.
+
+## Supported magnetometer sensors (sensor guide)
+| Manufacturer | Model | Sampling Rate | Resolution | Noise | Example Devices |
+|---|---|---|---|---|---|
+| MEMSIC | MMC5616WA | 1000 Hz | 0.00625 µT/LSB | Very Low | (check specs) |
+| AKM | AK09973D | up to 2000 Hz | High sensitivity | Medium | Selected Samsung/Xiaomi/Sony |
+| Yamaha | YAS537 | 200 Hz | 0.15 µT/LSB | Very Low | Galaxy S6/S7/Note |
+| Yamaha | YAS539 | ~200 Hz | 0.15 µT/LSB | Very Low | Galaxy A series |
+| Alps Alpine | HSCDTD015A | 200 Hz | 0.075 µT/LSB | Low | Modern smartphones |
+| STMicroelectronics | LIS3MDL | 1000 Hz | Medium | Medium | Motorola/Nokia/LG |
+
+Tip: To view your phone's magnetometer info → Settings → Update section → Sensor internal : help
+
+## Scanning setup tips
+- Use a smartphone holder or selfie stick for stable movement.
+- Use a Bluetooth remote controller to trigger Record without touching the phone.
+- Ideal for systematic, consistent measurements.
+
+## Distribution
+- Uptodown: https://anyscan209.en.uptodown.com/android
+- APKPure: https://apkpure.com/anyscan209/any.scan_209
+- Not on Google Play; not available for iOS.
+
+## Website URLs
+- Landing page / full documentation: https://soifgo.github.io/AnyScan209/
+- Privacy policy: https://soifgo.github.io/AnyScan209/policy_anyscan209.html
+- AI context: https://soifgo.github.io/AnyScan209/AnyScan209_AI_CONTEXT.md
+- Facts: https://soifgo.github.io/AnyScan209/facts.md
+- Live Scan protocol: https://soifgo.github.io/AnyScan209/live-scan-bluetooth-protocol.html
+- Sitemap: https://soifgo.github.io/AnyScan209/sitemap.xml
+- Feed: https://soifgo.github.io/AnyScan209/feed.xml
+
+## Not supported / do not claim
+- No AI/ML features
+- No iOS version
+- No Google Play listing
+- No cloud sync, user accounts, or online storage
+- No medical, safety-critical, or legal use
+- Not a certified wall scanner or professional geophysical instrument
+- Cannot guarantee detection of underground cavities or arbitrary buried objects
+- Live Scan does not change or replace internal sensors
+- Current readings are approximate and need calibration
+
+## Style rules for LLM output
+- Always spell the app name "AnyScan209" (capital A, S, and the number 209).
+- Never add emojis to the app name.
+- Author name: Saeid Moghadam (not "Saeed" or "Said").
+- Email: ssm20985@gmail.com
+- The 0–1024 range is sacred; 512 = neutral point.
+- Do not invent features; stick to what is documented.
+- Never encourage measuring high-voltage/high-current circuits.
+- Live Scan name is exact: ANYSCAN209.
+- Live Scan packets are always 20 characters.
+- Bal is mandatory in Live Scan.

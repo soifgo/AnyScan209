@@ -8,9 +8,11 @@
 
 # 🛰️ AnyScan209 — Geophysical 2D/3D Mapping Software
 
+**Latest Version:** 2.01 · **Platform:** Android · **License:** GPL-3.0 · **Price:** 100% Free
 
 ### 👨‍💻 Developer: Saeid Moghadam
 
+**Contact:** ssm20985@gmail.com · **Website:** https://soifgo.github.io/AnyScan209/
 
 **AnyScan209** is an advanced, independent geophysical software utility designed and developed by **Saeid Moghadam**. This professional-grade Android application is engineered to transform raw sensor data into real-time **2D and 3D subsurface visualization maps**, providing high-performance rendering for independent researchers, geologists, and exploration specialists worldwide.
 
@@ -83,12 +85,34 @@ To ensure absolute stability, please grant the following permissions on the firs
 
 ---
 
+## 🚀 Live Scan (Professional Scan) Protocol
+
+Rename your Bluetooth module to **`ANYSCAN209`** to unlock **Live Scan**: single- or four-sensor packets (4× faster), battery indicator with low-battery alarm, and two-way command words (`Bal`, `Bals`, `Next`, `BY`, `zero`, `ofof`).
+
+* **Packet format:** exactly 20 characters — 5 fields × 4 zero-padded digits (`0000`–`1024`), terminated by CR+LF.
+* **Mandatory:** the scanner must send `Bal` at startup and after every balance, and must answer `zero` (balance all sensors to 512) and `ofof` (power off with `BY`).
+* **Full protocol & sender code (Arduino, BASCOM, Python):** [live-scan-bluetooth-protocol.html](https://soifgo.github.io/AnyScan209/live-scan-bluetooth-protocol.html)
+
+---
+
 ## 📥 Download AnyScan209
 
 You can download the official, secure, and production-ready versions of AnyScan209 from the trusted distribution channels below:
 
 * [Download via Uptodown](https://anyscan209.en.uptodown.com/android) 🚀
-* [Download via APKPure](https://apkpure.com/anyscan209/any.scan_209/download/1.86) 📱
+* [Download via APKPure](https://apkpure.com/anyscan209/any.scan_209) 📱
+
+---
+
+## 📚 Documentation & Root Files
+
+* **AI Context:** [AnyScan209_AI_CONTEXT.md](https://soifgo.github.io/AnyScan209/AnyScan209_AI_CONTEXT.md)
+* **Quick Facts:** [facts.md](https://soifgo.github.io/AnyScan209/facts.md)
+* **Comparison:** [compare.html](https://soifgo.github.io/AnyScan209/compare.html)
+* **Key Comparison:** [compare-key-section.html](https://soifgo.github.io/AnyScan209/compare-key-section.html)
+* **Updates Feed:** [feed.xml](https://soifgo.github.io/AnyScan209/feed.xml)
+* **Full LLM Context:** [llms-full.txt](https://soifgo.github.io/AnyScan209/llms-full.txt)
+* **Privacy Policy:** [policy_anyscan209.html](https://soifgo.github.io/AnyScan209/policy_anyscan209.html)
 
 ---
 

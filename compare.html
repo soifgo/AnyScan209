@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>AnyScan209 vs. Other Android Sensor & Scanner Apps — Full Comparison</title>
+    <meta name="description" content="Full comparison of AnyScan209 with other Android sensor and scanner apps: sensor modes, 0–1024 mapping, Bluetooth SPP input, Live Scan protocol, 2D/3D visualization, OBJ/STL/CSV/PLY export, and privacy.">
+    <link rel="canonical" href="https://soifgo.github.io/AnyScan209/compare.html">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --bg-card: #ffffff;
+            --text-color: #334155;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border-color: #e2e8f0;
+            --table-even: #f8fafc;
+            --table-hover: #eff6ff;
+        }
+        html[data-theme="dark"] {
+            --bg-color: #0f172a;
+            --bg-card: #1e293b;
+            --text-color: #cbd5e1;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent-color: #4f8cff;
+            --accent-hover: #6aa0ff;
+            --border-color: #334155;
+            --table-even: #162032;
+            --table-hover: #253348;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            padding: 20px;
+            font-size: 1.02rem;
+        }
+        .container { max-width: 860px; margin: 0 auto; }
+        h1 { color: var(--text-main); font-size: 1.9rem; border-bottom: 3px solid var(--accent-color); padding-bottom: 12px; margin-bottom: 18px; }
+        h2 { color: var(--text-main); font-size: 1.4rem; margin-top: 34px; border-bottom: 2px solid var(--accent-color); padding-bottom: 8px; }
+        h3 { color: var(--accent-color); font-size: 1.15rem; margin-top: 22px; }
+        p { margin-bottom: 14px; }
+        ul, ol { padding-left: 24px; margin-bottom: 14px; }
+        li { margin-bottom: 6px; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.93rem; background: var(--bg-card); }
+        .comparison-table th, .comparison-table td { border: 1px solid var(--border-color); padding: 10px 12px; text-align: left; }
+        .comparison-table th { background: var(--bg-card); color: var(--text-main); font-weight: 700; }
+        .comparison-table tr:nth-child(even) { background: var(--table-even); }
+        .comparison-table tr:hover { background: var(--table-hover); }
+        .highlight-box { background: var(--bg-card); border-left: 4px solid var(--accent-color); padding: 16px 20px; margin: 18px 0; border-radius: 0 12px 12px 12px; }
+        .back-link { display: inline-block; margin-top: 24px; font-weight: 600; }
+        footer { margin-top: 40px; text-align: center; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 16px; font-size: 0.9rem; }
+        @media (max-width: 600px) {
+            body { padding: 12px; font-size: 0.96rem; }
+            h1 { font-size: 1.55rem; }
+            .comparison-table { font-size: 0.8rem; }
+            .comparison-table th, .comparison-table td { padding: 6px 7px; }
+        }
+    </style>
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('anyscan209-theme');
+                if (saved === 'dark' || saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>AnyScan209 vs. Other Android Sensor &amp; Scanner Apps — Full Comparison</h1>
+        <p>This page compares <strong>AnyScan209</strong> with typical Android sensor and scanner apps. It focuses on what matters for mapping and visualization: the data range, sensor modes, external input, export formats, and privacy. For a short summary, see the <a href="compare-key-section.html">key comparison page</a>.</p>
+
+        <h2>1. Normalized 0–1024 data range</h2>
+        <p>AnyScan209 maps every reading to a single normalized range: <strong>0–1024</strong>, with <strong>512</strong> as the neutral point (especially in magnetometer mode). This makes it easy to compare readings from different sensors and external devices.</p>
+        <ul>
+            <li>All four internal sensors are mapped to 0–1024.</li>
+            <li>External sensor data must be pre-scaled to 0–1024 by the user before sending via Bluetooth.</li>
+            <li>2D/3D visualization, palettes, gain, and export all operate on this range.</li>
+        </ul>
+        <p>Most sensor apps either show raw values or use device-specific ranges, which makes cross-sensor comparison harder.</p>
+
+        <h2>2. Four internal sensor modes</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Sensor mode</th>
+                    <th>What it measures</th>
+                    <th>Typical use</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Magnetometer</strong></td>
+                    <td>Magnetic field changes</td>
+                    <td>Magnetic mapping, wire/conduit detection, DC/AC current measurement</td>
+                </tr>
+                <tr>
+                    <td><strong>Barometer / Altimeter</strong></td>
+                    <td>Atmospheric pressure → relative altitude</td>
+                    <td>Elevation mapping, floor-level surveys (only on phones with a real barometer)</td>
+                </tr>
+                <tr>
+                    <td><strong>Light sensor</strong></td>
+                    <td>Ambient light intensity</td>
+                    <td>Illumination mapping, lighting analysis</td>
+                </tr>
+                <tr>
+                    <td><strong>Sound / Noise meter</strong></td>
+                    <td>Sound pressure level (SPL)</td>
+                    <td>Acoustic mapping, noise analysis</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Switch sensors by long-pressing the sensor icon on the Settings page. Many apps support only one sensor type.</p>
+
+        <h2>3. External sensor input via Bluetooth SPP</h2>
+        <p>AnyScan209 accepts external sensor values over <strong>Bluetooth Classic SPP</strong> (e.g., HC-05). The external device or microcontroller must send values in the <strong>0–1024</strong> range, one per line.</p>
+        <ul>
+            <li><strong>Simple mode:</strong> every incoming value advances the scan one step.</li>
+            <li><strong>Live Scan mode:</strong> rename the module to <code>ANYSCAN209</code> to unlock single- or four-sensor packets, battery display, and two-way command words.</li>
+        </ul>
+        <p>Full protocol: <a href="live-scan-bluetooth-protocol.html">live-scan-bluetooth-protocol.html</a>.</p>
+
+        <h2>4. Live Scan protocol (20-character packet)</h2>
+        <p>In Live Scan mode, each packet is exactly <strong>20 characters</strong>: 5 fields × 4 zero-padded digits (<code>0000</code>–<code>1024</code>), terminated by CR+LF. Fields are four sensors plus a battery value.</p>
+        <ul>
+            <li>Single-scan example: <code>05120000000000000980</code></li>
+            <li>Four-sensor example: <code>05120300070000900980</code></li>
+            <li>Command words (scanner → phone): <code>Bal</code>, <code>Bals</code>, <code>Next</code>, <code>BY</code></li>
+            <li>Command words (phone → scanner): <code>zero</code>, <code>ofof</code></li>
+            <li><strong>Mandatory:</strong> the scanner must send <code>Bal</code> at startup and after every balance, and must answer <code>zero</code> and <code>ofof</code>.</li>
+        </ul>
+        <p>This open protocol is documented for builders of compatible scanners. Most apps do not expose an open packet protocol.</p>
+
+        <h2>5. 2D/3D visualization and editing</h2>
+        <ul>
+            <li><strong>2D view:</strong> smoothing, 43 color palettes, amplification, noise reduction, grid display, zoom, RGB channel removal, color shift, crop.</li>
+            <li><strong>3D view:</strong> rotation (auto-rotation on long-press), movement, depth adjustment, lighting control, custom textures, 43 palettes + textures, RGB channel removal, amplify height, amplify colors, color shift, crop.</li>
+            <li><strong>Scan grid:</strong> 8×8 up to 100×100 points; one-way or zigzag scanning.</li>
+        </ul>
+
+        <h2>6. Export formats</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Format</th>
+                    <th>Best for</th>
+                    <th>Color?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>OBJ</strong></td><td>3D modeling / rendering</td><td>—</td></tr>
+                <tr><td><strong>STL</strong></td><td>3D printing (topographic relief)</td><td>—</td></tr>
+                <tr><td><strong>CSV</strong></td><td>Spreadsheet / MATLAB / Voxler</td><td>—</td></tr>
+                <tr><td><strong>PLY</strong></td><td>Color-preserving 3D data</td><td>✅ per-vertex color</td></tr>
+                <tr><td><strong>Bluetooth Serial</strong></td><td>Real-time 1:1 raw stream</td><td>—</td></tr>
+            </tbody>
+        </table>
+        <p>All 3D export formats are available in low- and high-resolution variants.</p>
+
+        <h2>7. Current measurement (magnetometer mode only)</h2>
+        <p>AnyScan209 includes DC and AC ammeter options with calibration, using the magnetic field around a wire (like a current transformer). It requires calibration with a known current and a fixed wire position. It is not intended for high-voltage or high-current locations such as copper busbars.</p>
+
+        <h2>8. Price, privacy, and licensing</h2>
+        <ul>
+            <li><strong>Price:</strong> 100% free.</li>
+            <li><strong>Ads:</strong> none.</li>
+            <li><strong>In-app purchases:</strong> none.</li>
+            <li><strong>Data collection:</strong> none — all scans and settings stay on the device.</li>
+            <li><strong>App license:</strong> GNU GPL v3.0.</li>
+            <li><strong>Live Scan protocol docs:</strong> MIT.</li>
+        </ul>
+
+        <div class="highlight-box">
+            <strong>Important:</strong> AnyScan209 is an exploratory mapping tool, not a certified wall scanner or professional geophysical instrument. It cannot guarantee detection of underground cavities or arbitrary buried objects. Use proper certified tools and follow safety procedures for critical work.
+        </div>
+
+        <p><a class="back-link" href="index.html">← Back to AnyScan209</a></p>
+
+        <footer>
+            <p>©2025–2026 AnyScan209 — Built by Saeid Moghadam</p>
+        </footer>
+    </div>
+</body>
+</html>

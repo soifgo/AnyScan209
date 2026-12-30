@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AnyScan209 — Updates</title>
+    <link>https://soifgo.github.io/AnyScan209/</link>
+    <description>Release notes and updates for AnyScan209 — free Android 2D/3D sensor and external scanner mapper.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://soifgo.github.io/AnyScan209/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>AnyScan209 2.01 — Live Scan protocol and four-sensor scanning</title>
+      <link>https://soifgo.github.io/AnyScan209/live-scan-bluetooth-protocol.html</link>
+      <guid isPermaLink="false">anyscan209-2.01</guid>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+      <description>AnyScan209 2.01 introduces Live Scan (Professional Scan): rename a Bluetooth SPP module to ANYSCAN209 to unlock single- or four-sensor packets, battery display with low-battery alarm, and two-way command words (Bal, Bals, Next, BY, zero, ofof).</description>
+    </item>
+
+    <item>
+      <title>Color-preserving PLY export and 3D editing workflow</title>
+      <link>https://soifgo.github.io/AnyScan209/#export</link>
+      <guid isPermaLink="false">anyscan209-ply-export</guid>
+      <pubDate>Sun, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Export scans as color-preserving PLY files with per-vertex color, then open and edit the 3D model in SoifGo. Low- and high-resolution variants are available for OBJ, STL, CSV, and PLY.</description>
+    </item>
+
+    <item>
+      <title>DC and AC current measurement in magnetometer mode</title>
+      <link>https://soifgo.github.io/AnyScan209/#current-measurement</link>
+      <guid isPermaLink="false">anyscan209-current-measurement</guid>
+      <pubDate>Sat, 12 Oct 2026 00:00:00 +0000</pubDate>
+      <description>The Scan page bottom menu now offers DC Ammeter, DC Calibration, AC Ammeter, and AC Calibration. Current is estimated from the magnetic field around a wire and requires calibration with a known current. Never measure high-voltage or high-current locations such as copper busbars.</description>
+    </item>
+
+    <item>
+      <title>AnyScan209 2.01 released</title>
+      <link>https://soifgo.github.io/AnyScan209/</link>
+      <guid isPermaLink="false">anyscan209-release-2.01</guid>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+      <description>Version 2.01 of AnyScan209 is available on Uptodown and APKPure. Free, no ads, no in-app purchases, no data collection. Four internal sensor modes and external Bluetooth SPP input scaled to 0–1024.</description>
+    </item>
+  </channel>
+</rss>

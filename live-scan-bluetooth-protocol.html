@@ -12,6 +12,13 @@
     <link rel="alternate" hreflang="x-default" href="https://soifgo.github.io/AnyScan209/live-scan-bluetooth-protocol.html">
     <link rel="alternate" hreflang="en" href="https://soifgo.github.io/AnyScan209/live-scan-bluetooth-protocol.html">
 
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="alternate" type="application/rss+xml" title="AnyScan209 Updates" href="feed.xml">
+
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="AnyScan209">
     <meta property="og:title" content="AnyScan209 Live Scan – Bluetooth Protocol for External Scanners (ANYSCAN209)">
@@ -38,7 +45,7 @@
           "license": "https://opensource.org/licenses/MIT",
           "isPartOf": { "@type": "WebSite", "@id": "https://soifgo.github.io/AnyScan209/#website" },
           "about": { "@type": "SoftwareApplication", "@id": "https://soifgo.github.io/AnyScan209/#app" },
-          "dateModified": "2026-11-14"
+          "dateModified": "2026-12-30"
         },
         {
           "@type": "BreadcrumbList",
@@ -55,7 +62,11 @@
             { "@type": "Question", "name": "Why is my AnyScan209 Live Scan packet ignored?",
                "acceptedAnswer": { "@type": "Answer", "text": "The packet must be exactly 20 characters: five fields of four digits with leading zeros. Unused sensor fields must be sent as 0000." } },
             { "@type": "Question", "name": "What battery numbers should my scanner send?",
-               "acceptedAnswer": { "@type": "Answer", "text": "Magnetometer scanners send 600 for an empty battery and 860 for a full one. Metal detector scanners send 820 for empty and 1024 for full." } }
+               "acceptedAnswer": { "@type": "Answer", "text": "Magnetometer scanners send 600 for an empty battery and 860 for a full one. Metal detector scanners send 820 for empty and 1024 for full." } },
+            { "@type": "Question", "name": "Which command words are mandatory in Live Scan mode?",
+               "acceptedAnswer": { "@type": "Answer", "text": "Bal is mandatory: send it once at startup and after every balance. Your scanner must also answer zero (balance everything to 512) and ofof (send BY, then switch off). The hardware buttons for Next and manual balance are optional." } },
+            { "@type": "Question", "name": "Can I use any battery voltage with Live Scan mode?",
+               "acceptedAnswer": { "@type": "Answer", "text": "Yes. The app only sees a number, so any battery works as long as you map its empty and full voltages to the expected range and scale the voltage down for the ADC with a divider." } }
           ]
         }
       ]

@@ -10,6 +10,12 @@
 
     <link rel="canonical" href="https://soifgo.github.io/AnyScan209/policy_anyscan209.html" />
 
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Privacy Policy — AnyScan209" />
     <meta property="og:description" content="AnyScan209 does not collect, store, or transmit personal data. Read the full privacy policy." />
@@ -172,11 +178,13 @@
                 var saved = localStorage.getItem('anyscan209-theme');
                 if (saved === 'dark' || saved === 'light') {
                     document.documentElement.setAttribute('data-theme', saved);
-                } else {
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
                     document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
                 }
             } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'dark');
+                document.documentElement.setAttribute('data-theme', 'light');
             }
         })();
     </script>
@@ -191,7 +199,7 @@
     </div>
 
     <h1>🔒 Privacy Policy for <span class="ignore">AnyScan209</span></h1>
-    <p><strong>Last Updated:</strong> June 25, 2026</p>
+    <p><strong>Last Updated:</strong> December 30, 2026</p>
 
     <h2>1. Information Collection</h2>
     <p><span class="ignore">AnyScan209</span> does <strong>not</strong> collect, store, or transmit any personal or sensitive user data. The application operates entirely offline and does not use any analytics, tracking, or advertising services.</p>
@@ -226,6 +234,7 @@
     </ul>
 
     <div class="footer">
+        <p><a href="index.html">← Back to AnyScan209</a></p>
         &copy; 2026 — <span class="ignore">AnyScan209</span>
     </div>
 
@@ -280,7 +289,7 @@
         };
 
         var DEFAULT_LANG = 'english';
-        var FALLBACK_CHANNELS = ['giteeAI', 'client.edge', 'siliconflow'];
+        var FALLBACK_CHANNELS = ['giteeAI', 'client.edge', 'siliconflow', 'translate.service'];
 
         var langBtn = document.getElementById('langBtn');
         var langDropdown = document.getElementById('langDropdown');
