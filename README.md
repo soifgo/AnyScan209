@@ -8,7 +8,7 @@
 
 # 🛰️ AnyScan209 — Geophysical 2D/3D Mapping Software
 
-**Latest Version:** 2.01 · **Platform:** Android · **License:** GPL-3.0 · **Price:** 100% Free
+**Latest Version:** 2.07 · **Platform:** Android · **License:** GPL-3.0 · **Price:** 100% Free
 
 ### 👨‍💻 Developer: Saeid Moghadam
 

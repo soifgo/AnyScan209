@@ -11,8 +11,8 @@
 |---|---|
 | **App Name** | AnyScan209 |
 | **Package Name** | `any.scan_209` |
-| **Latest Version** | 2.01 |
-| **Release Date** | 2026-09-21 |
+| **Latest Version** | 2.07 |
+| **Release Date** | 2026-12-28 |
 | **Platform** | Android |
 | **Category** | ScienceApplication / Universal Sensor Data Visualizer |
 | **Author / Publisher** | Saeid Moghadam |
