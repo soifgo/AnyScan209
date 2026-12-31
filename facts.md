@@ -11,7 +11,7 @@
 - **Platform:** Android
 - **Category:** ScienceApplication / Universal Sensor Data Visualizer
 - **Author / Publisher:** Saeid Moghadam
-- **Contact:** ssm20985@gmail.com
+- **Contact:** sm20985@gmail.com
 - **Website:** https://soifgo.github.io/AnyScan209/
 - **Repository:** https://github.com/soifgo/AnyScan209
 - **Forum:** https://github.com/soifgo/AnyScan209/discussions
@@ -82,4 +82,5 @@ Switch sensors: **long-press the sensor icon** on the Settings page.
 - No medical, safety-critical, or legal use
 - Not a certified wall scanner or professional geophysical instrument
 - Cannot guarantee detection of underground cavities or arbitrary buried objects
+- No exact depth estimation or built-in 2-axis motor control (custom/experimental workflows are directed to SoifGo)
 - Live Scan does not change or replace internal sensors

@@ -14,7 +14,7 @@
 - Platform: Android
 - Category: ScienceApplication / Universal Sensor Data Visualizer
 - Author / Publisher: Saeid Moghadam
-- Contact: ssm20985@gmail.com
+- Contact: sm20985@gmail.com
 - Website: https://soifgo.github.io/AnyScan209/
 - Repository: https://github.com/soifgo/AnyScan209
 - Forum: https://github.com/soifgo/AnyScan209/discussions
@@ -213,7 +213,7 @@ Scan page bottom menu: DC Ammeter, DC Calibration, AC Ammeter, AC Calibration.
 | MEMSIC | MMC5616WA | 1000 Hz | 0.00625 µT/LSB | Very Low | (check specs) |
 | AKM | AK09973D | up to 2000 Hz | High sensitivity | Medium | Selected Samsung/Xiaomi/Sony |
 | Yamaha | YAS537 | 200 Hz | 0.15 µT/LSB | Very Low | Galaxy S6/S7/Note |
-| Yamaha | YAS539 | ~200 Hz | 0.15 µT/LSB | Very Low | Galaxy A series |
+| Yamaha | YAS539 | ~200 Hz | 0.12 µT/LSB | Very Low | Galaxy A series |
 | Alps Alpine | HSCDTD015A | 200 Hz | 0.075 µT/LSB | Low | Modern smartphones |
 | STMicroelectronics | LIS3MDL | 1000 Hz | Medium | Medium | Motorola/Nokia/LG |
 
@@ -246,6 +246,7 @@ Tip: To view your phone's magnetometer info → Settings → Update section → 
 - No medical, safety-critical, or legal use
 - Not a certified wall scanner or professional geophysical instrument
 - Cannot guarantee detection of underground cavities or arbitrary buried objects
+- No exact depth estimation or built-in 2-axis motor control (custom/experimental workflows are directed to SoifGo)
 - Live Scan does not change or replace internal sensors
 - Current readings are approximate and need calibration
 
@@ -253,7 +254,7 @@ Tip: To view your phone's magnetometer info → Settings → Update section → 
 - Always spell the app name "AnyScan209" (capital A, S, and the number 209).
 - Never add emojis to the app name.
 - Author name: Saeid Moghadam (not "Saeed" or "Said").
-- Email: ssm20985@gmail.com
+- Email: sm20985@gmail.com
 - The 0–1024 range is sacred; 512 = neutral point.
 - Do not invent features; stick to what is documented.
 - Never encourage measuring high-voltage/high-current circuits.

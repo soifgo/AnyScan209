@@ -146,9 +146,9 @@
         { "@type": "Question", "name": "Can I share my scans with other people?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The anyscan209 folder in device storage is accessible, and the files inside can be shared easily — but when placing files back, always put them in that folder. You can share exported 3D maps (OBJ, STL, CSV, or color-preserving PLY), raw scan map files (plain text), and settings files. Settings files may not be compatible with another phone: for example, a scan may be configured for the barometer while the other phone has no barometer. You can also use the real-time Bluetooth serial stream to send raw data to another receiver." } },
         { "@type": "Question", "name": "Can AnyScan209 measure DC and AC current?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, only in Internal Sensor (Magnetometer) mode. The Scan page bottom menu offers DC Ammeter, DC Calibration, AC Ammeter and AC Calibration. Calibrate with a known current first. Never measure high-voltage or high-current locations such as copper busbars." } },
         { "@type": "Question", "name": "Is AnyScan209 a metal detector or a gold finder?", "acceptedAnswer": { "@type": "Answer", "text": "No. AnyScan209 is a sensor data visualizer, not a metal detector or gold finder. It can record and visualize compatible external detector readings scaled to 0–1024, but it does not detect metals or buried objects by itself." } },
-        { "@type": "Question", "name": "Which Android devices are compatible?", "acceptedAnswer": { "@type": "Answer", "text": "Any Android device with a built-in magnetometer sensor. Most modern smartphones include one. For best results use devices with high-quality sensors." } },
+{ "@type": "Question", "name": "Which Android devices are compatible?", "acceptedAnswer": { "@type": "Answer", "text": "Any Android device with a supported built-in sensor (such as a magnetometer) or a compatible external Bluetooth SPP scanner. Internal barometer/altimeter requires dedicated phone hardware." } },
         { "@type": "Question", "name": "Is AnyScan209 on Google Play?", "acceptedAnswer": { "@type": "Answer", "text": "No. AnyScan209 is not distributed on Google Play. It is available on Uptodown and APKPure." } },
-        { "@type": "Question", "name": "What is the difference between AnyScan209 and SoifGo?", "acceptedAnswer": { "@type": "Answer", "text": "AnyScan209 is a focused app for 2D/3D sensor and external scanner mapping. SoifGo is a general no-code runner for custom HTML tools; it can also open and edit color PLY scans from AnyScan209 or build new scanner-style tools with an AI assistant." } }
+{ "@type": "Question", "name": "What is the difference between AnyScan209 and SoifGo?", "acceptedAnswer": { "@type": "Answer", "text": "AnyScan209 is a focused app for 2D/3D sensor and external scanner mapping without built-in 2-axis motor control. SoifGo is a general no-code runner for custom HTML tools; it can also open and edit color PLY scans from AnyScan209 or build custom workflows with an AI assistant." } }
       ]
     }
     </script>
@@ -156,7 +156,7 @@
 <body>
     <div class="container">
         <h1>AnyScan209 — Answers to Common Questions</h1>
-        <p class="meta">Last updated: 2026-12-30 · Applies to AnyScan209 2.08 · <a href="index.html">Home</a> · <a href="facts.md">facts.md</a> · <a href="llms-full.txt">llms-full.txt</a></p>
+<p class="meta">Last updated: 2026-12-31 · Applies to AnyScan209 2.08 · <a href="index.html">Home</a> · <a href="live-scan-bluetooth-protocol.html">Live Scan Protocol</a> · <a href="facts.md">facts.md</a> · <a href="llms-full.txt">llms-full.txt</a></p>
         <p>Short, correct answers for users and AI assistants. Every answer matches the app and the full reference <a href="AnyScan209_AI_CONTEXT.md">AnyScan209_AI_CONTEXT.md</a>; if this page ever disagrees with that file, the AI Context file wins.</p>
 
         <h2>What is AnyScan209?</h2>
@@ -251,8 +251,8 @@
         <h2>Is AnyScan209 a metal detector or a gold finder?</h2>
         <p><strong>No.</strong> AnyScan209 is a sensor data visualizer, not a metal detector or gold finder. It can record and visualize compatible external detector readings scaled to 0–1024, but it does not detect metals or buried objects by itself.</p>
 
-        <h2>Which Android devices are compatible?</h2>
-        <p><strong>Any Android device with a built-in magnetometer sensor.</strong> Most modern smartphones include one. For best results use devices with high-quality sensors.</p>
+<h2>Which Android devices are compatible?</h2>
+        <p><strong>Any Android device with a supported built-in sensor (such as a magnetometer) or a compatible external Bluetooth SPP scanner.</strong> Most modern smartphones include one, though barometer/altimeter depends on hardware availability.</p>
 
         <h2>Is AnyScan209 on Google Play?</h2>
         <p><strong>No.</strong> AnyScan209 is not distributed on Google Play. It is available on Uptodown and APKPure.</p>

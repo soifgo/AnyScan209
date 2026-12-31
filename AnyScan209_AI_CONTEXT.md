@@ -16,7 +16,7 @@
 | **Platform** | Android |
 | **Category** | ScienceApplication / Universal Sensor Data Visualizer |
 | **Author / Publisher** | Saeid Moghadam |
-| **Contact Email** | ssm20985@gmail.com |
+| **Contact Email** | sm20985@gmail.com |
 | **Official Website** | https://soifgo.github.io/AnyScan209/ |
 | **GitHub Repository** | https://github.com/soifgo/AnyScan209 |
 | **Community Forum** | https://github.com/soifgo/AnyScan209/discussions |
@@ -240,11 +240,11 @@ The file provided (`!DOCTYPE html.txt` / `index.html`) is the official **landing
 - **Download Cards:** Uptodown + APKPure
 - **Community Forum Banner:** GitHub Discussions with how-to-post instructions
 - **Tutorial Video:** 36 min, hosted on Mega.nz and embedded directly in `index.html`
-- **Table of Contents:** 19 anchor links + 1 extra link (last item) to the separate Live Scan page
-- **AI hint bar:** first line of the page (above the logo) tells AI assistants to read this file; `<head>` also has `<link rel="alternate" type="text/markdown">` pointing to it
-- **Live Scan callout:** highlight box at the end of §10 (External Sensor Mode) announcing Live Scan and linking to `live-scan-bluetooth-protocol.html`
-- **Sections 1–18** covering all app features (§18 = Direct & Alternating Current Measurement, `#current-measurement`), followed by **§19 FAQ**
-- **FAQ:** 11 Q&A entries on the page, and the JSON-LD FAQPage schema now lists the same 11 (in sync; includes "hidden wires behind walls", "compatible devices", "professional geophysics", "DC and AC current" and "feature requests")
+- **Table of Contents:** 14 section anchors + links to `live-scan-bluetooth-protocol.html`, `answers.html`, and `compare.html`
+- **AI hint bar:** near the top of the page (above the logo) linking to this file plus quick references (`live-scan-bluetooth-protocol.html`, `facts.md`, `llms-full.txt`, `answers.html`, `compare.html`); `<head>` also has `<link rel="alternate" type="text/markdown">` pointing to this file
+- **Live Scan callout:** highlight box in §7 (External Bluetooth Sensors & Live Scan) linking to `live-scan-bluetooth-protocol.html`
+- **Sections 1–14** covering app features, setup, guides, and SoifGo PLY editing (with collapsible `<details class="accordion">` blocks for dense sections)
+- **FAQ / JSON-LD:** concise 5-item FAQPage JSON-LD schema on `index.html`; extended Q&A lives in `answers.html`
 - **Footer:** email, privacy policy, GitHub, forum
 
 ### 9.2 SEO / Meta
@@ -283,18 +283,17 @@ html[data-theme="dark"] {
 1. **Theme initializer** (inline in `<head>`) — reads localStorage before paint to avoid flash
 2. **Theme toggle** — button handler, updates icon ☀️/🌙, persists to localStorage
 3. **Language switcher** — 41 languages, fallback channels, custom dropdown
-4. **translate.js** — loaded from `https://cdn.staticfile.net/translate.js/3.18.66/translate.js`
-   (note: CDN may be blocked in some regions; consider self-hosting for production)
+4. **translate.js** — loaded with fallback from `https://cdn.staticfile.net/translate.js/3.18.66/translate.js` and `https://res.wang.market/translate/translate.js`
+   (note: CDNs may be blocked in some regions; consider self-hosting for production)
 
 ### 9.6 Translation System Details
 - **localStorage key:** `anyscan209-lang`
-- **Fallback channels (in order):** `giteeAI` → `client.edge` → `siliconflow`
+- **Fallback channels (in order):** `giteeAI` → `client.edge` → `siliconflow` → `translate.service`
 - **Default:** English (forced LTR when no saved lang; prevents auto-detect)
 - **RTL languages:** Hebrew, Arabic, Persian, Urdu, Kurdish Sorani
 - **Class `ignore`:** Elements with this class are skipped by the translation engine (used for brand names like "AnyScan209" and "Saeid Moghadam")
-- **Timeout per channel:** 3000 ms on `index.html` (6000 ms on the Live Scan page)
+- **Timeout per channel:** 15000 ms on `index.html` (check `live-scan-bluetooth-protocol.html` for its own timeout)
 
-### 9.7 Language List (42 entries)
 ### 9.7 Language List (41 entries)
 English, Spanish, French, Deutsch, Italian, Dutch, Portuguese, Polish, Swedish, Norwegian, Danish, Romanian, Czech, Slovak, Hungarian, Greek, Bulgarian, Russian, Ukrainian, Serbian, Hebrew, Chinese (Simplified), Japanese, Korean, Hindi, Bengali, Turkish, Arabic, Persian, Urdu, Kurdish Sorani, Azerbaijani, Armenian, Georgian, Indonesian, Malay, Filipino, Thai, Afrikaans, Vietnamese, Tamil.
 
@@ -416,7 +415,7 @@ When generating content, code, or translations for AnyScan209:
 6. **RTL support** — when editing HTML, respect `dir="rtl"` for Hebrew/Arabic/Persian/Urdu/Kurdish.
 7. **Theme variables** — always use CSS custom properties (`var(--accent-color)` etc.), never hardcode colors.
 8. **Author name** — Saeid Moghadam (not "Saeed" or "Said").
-9. **Email** — ssm20985@gmail.com
+9. **Email** — sm20985@gmail.com
 10. **No ads, no tracking, no telemetry** — this is a core selling point; never contradict it.
 11. **Current measurement is approximate and needs calibration** — never encourage measuring high-voltage/high-current circuits (e.g. copper busbars); always repeat the electric-shock safety warning (§10.1).
 12. **Live Scan name is exact** — the module name must be `ANYSCAN209` (underscores, capital letters, digits); never alter it. Do not translate or reformat the command words (`Bal`, `Bals`, `Next`, `BY`, `zero`, `ofof`) or the packet examples.
@@ -557,6 +556,7 @@ Images / assets referenced in the HTML documentation:
 | 1.2 | 2026-10-12 | Added website §18 (DC & AC current measurement) as §10.1; updated section/FAQ counts, task table, anti-patterns, safety rule, `menu9.jpg`, sitemap URL count. **Known site inconsistency:** JSON-LD FAQPage lists 8 questions (includes "hidden wires behind walls", omits "compatible devices" and "professional geophysics") while the page shows 9 — should be synchronized. |
 | 1.3 | 2026-10-31 | Added **Live Scan (Professional Scan)** — new §5.1 (activation name `ANYSCAN209`, 20-character packet, Next/Bal, battery mapping & alarm, voltage divider, code examples) and §9.8 (the new `live-scan-bluetooth-protocol.html` page); added the AI-hint bar note and this file's own URL (§9.1, §15); synced FAQ with the current `index.html` (11 on-page = 11 in JSON-LD; the old FAQ-mismatch note from v1.2 is resolved); updated §2, §5, §9.1, §13, §14 (notes 12–13), §15, §17 (quick start, tasks, anti-patterns), §18 (manifest + sitemap now 43 URLs) and §19 (glossary). |
 | 1.4 | 2026-11-14 | **Live Scan sync with the current page:** command words are now two-way (`Bal`, `Bals`, `Next`, `BY` scanner→phone; `zero`, `ofof` phone→scanner) with the balance sequence (neutral 512); **`Bal` is mandatory** (startup + after every balance) — the old "Next/Bal optional" statements were wrong and are fixed in §5.1, §13, §14 (notes 12–14), §17 and §19; Live Scan page now has the translate.js language switcher (§9.6, §9.8), `dateModified` 2026-11-14. |
+| 1.5 | 2026-12-31 | Fixed contact email (`sm20985@gmail.com`), removed duplicate §9.7 heading, updated `translate.js` fallback URLs/channels/timeout, and aligned §9.1 with the 14-section `index.html` layout and `answers.html` FAQ split. |
 
 ---
 
